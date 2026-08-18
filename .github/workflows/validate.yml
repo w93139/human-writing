@@ -1,0 +1,27 @@
+name: Validate skill
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+      - name: Compile prose checker
+        run: python3 -m py_compile scripts/check_prose.py
+      - name: Accept ordinary prose
+        run: printf '这是一段普通中文。有人做了一件事，后来回家了。\n' | python3 scripts/check_prose.py -
+      - name: Reject hard violations
+        run: |
+          if printf '这不是失败，而是成长：故事还在继续——真的。\n' | python3 scripts/check_prose.py -; then
+            echo 'Expected the checker to reject hard violations.'
+            exit 1
+          fi
