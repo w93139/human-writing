@@ -1,9 +1,9 @@
 interface:
-  display_name: 活人感写作
-  short_description: 先共创选题，再查材料，写出有活人感和中文韵律的作品
-  default_prompt: 使用 $human-writing。如果我没有选题或材料，先和我多轮澄清并共创主旨，再研究材料、确定框架，确认后写成有活人感的作品。
-  icon_small: assets/icon.svg
-  icon_large: assets/icon.svg
+  display_name: "活人感写作"
+  short_description: "先查材料与证据，再共创有判断、有个人风格的中文作品"
+  default_prompt: "使用 $human-writing 与我共创一篇中文作品，材料不足时先研究或追问，产品与行业判断要绑定证据并检查最强反方。"
+  icon_small: "assets/icon.svg"
+  icon_large: "assets/icon.svg"
 policy:
   products:
   - chatgpt
